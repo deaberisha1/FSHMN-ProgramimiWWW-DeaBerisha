@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Planifiko një pasdite me 20 euro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Kalo te përmbajtja</a>
+    <header>
+      <p>Programimi në WWW · Pikënisja</p>
+      <h1>Planifiko një pasdite me 20 euro</h1>
+    </header>
+    <main id="main">
+      <h2>Testet e funksionit llogarit</h2>
+      <p id="permbledhja">Testet po ngarkohen. Nese ky tekst nuk ndryshon, hape faqen me Live Server.</p>
+      <div class="tabela">
+        <table>
+          <caption>Hyrja, rezultati i pritur dhe rezultati i marre</caption>
+          <thead>
+            <tr>
+              <th scope="col">Grupi</th>
+              <th scope="col">Hyrja</th>
+              <th scope="col">Pritet</th>
+              <th scope="col">Marre</th>
+              <th scope="col">Statusi</th>
+            </tr>
+          </thead>
+          <tbody id="rreshtat"></tbody>
+        </table>
+      </div>
+    </main>
+    <footer>Shembull mësimor · Të dhëna të sajuara · Vetëm front end</footer>
+
+    <script type="module">
+      import { rezultatet, shkruajVleren, shkruajRezultatin } from "./teste.js";
+
+      const tbody = document.querySelector("#rreshtat");
+      for (const r of rezultatet) {
+        const tr = document.createElement("tr");
+        const qelizat = [
+          r.grupi,
+          `llogarit(${r.hyrja.map(shkruajVleren).join(", ")})`,
+          r.pritet.ok ? shkruajRezultatin(r.pritet) : "{ok:false, error:...}",
+          shkruajRezultatin(r.marre),
+          r.kalon ? "Kalon" : "Deshton",
+        ];
+        for (const teksti of qelizat) {
+          const td = document.createElement("td");
+          td.textContent = teksti;
+          tr.append(td);
+        }
+        tbody.append(tr);
+      }
+
+      const kaluan = rezultatet.filter((r) => r.kalon).length;
+      document.querySelector("#permbledhja").textContent = `${kaluan}/${rezultatet.length} teste kalojne.`;
+    </script>
+  </body>
+</html>
